@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>I'm
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pass the Dare</title>
@@ -141,6 +141,7 @@ textarea{min-height:96px;resize:vertical}
 <script>
 /* ---------- Challenge bank ----------
    {a} {b} {c} are filled with player names.
+   {l} = the players linked to {a}; these cards are skipped if there are none.
    G+B: a = female, b = male.  G+G+B: a,b = female, c = male.  B+B+G: a,b = male, c = female. */
 var ROLES={'G':['F'],'B':['M'],'G+G':['F','F'],'G+B':['F','M'],'G+G+B':['F','F','M'],'B+B+G':['M','M','F']};
 var TAGS={'G':'Solo','B':'Solo','G+G':'Duo','G+B':'Duo','G+G+B':'Trio','B+B+G':'Trio'};
@@ -148,13 +149,12 @@ var LEVELS=['Low','Medium','High'];
 var BANK={
 'G':{
 low:[
-'{a}, caress your own chest under your top for the group to watch',
 '{a}, show the group what underwear you are wearing',
 '{a}, what one thing have you always wanted to try with your partner but havent done yet?',
 '{a}, what is the funniest or most embarrassing time you have ever flashed someone.',
 '{a}, have you ever purposely flashed someone but made it seem like an accident',
-'{a}, choose a number from 1-10 for how hard you want to be spanked. Close your eyes and all other group members take it in turns spanking you as hard as the number you gave. The closest to what you thought your number represented, can give out a drink',
-'{a}, have someone trace a letter on your neck with their tongue. If you guess correctly, they drink. If not, you drink',
+'{a}, choose a number from 1-10 for how hard you want to be spanked. Close your eyes and {l} take it in turns spanking you as hard as the number you gave. The closest to what you thought your number represented, can give out a drink',
+'{a}, have {l} (pick one) trace a letter on your neck with their tongue. If you guess correctly, they drink. If not, you drink',
 '{a}, describe your last sexual dream you can remember',
 '{a}, show the group a pic of the last outfit you wore that made you feel hot.',
 '{a}, what is something guarenteed to get you in the mood',
@@ -165,7 +165,7 @@ low:[
 '{a}, which sex act do you think youre particularly good at?',
 '{a}, when was the last time you self-pleasured.',
 '{a} close your eyes. The rest of the group take it in turns to moan. For every correct guess, issue a penalty drink',
-'{a} has to clap before they say anything until their next turn. For every clap they miss, they have to kiss someone in the group',
+'{a} has to clap before they say anything until their next turn. For every clap they miss, they have to kiss one of: {l}',
 '{a}, where would you most like someone to finish? In you? On you? Where?',
 '{a}, confess the one type of intimate act you would absolutely never try.',
 '{a}, describe the biggest turn-on that has nothing to do with touch.',
@@ -174,7 +174,6 @@ low:[
 '{a}, show the group where you want lips, using one finger on yourself',
 '{a}, go to another room, take a sexy picture and send it to the group',
 '{a}, get into the position that makes you feel most attractive right now. Let the group look as long as they want',
-'{a}, slowly remove one piece of clothing while keeping eye contact with the group',
 '{a}, pretend youre being photographed by the group. Strike three poses, one after the other',
 '{a}, reveal one small area of your skin you dont usually show off. Let the group look as long as they want',
 '{a}, show the group your orgasm face',
@@ -183,9 +182,8 @@ low:[
 '{a}, walk across the room the way you would if you were trying to catch the groups eye',
 '{a}, show the group one move youd use to flirt across a bar',
 '{a}, take a flirty photo right now. Show the group what you took',
-'{a}, take a photo of yourself to tease the group. They keep it',
-'{a}, sit across from the group. Slowly run your hand from your knee up your thigh while looking at them. Stop wherever you want',
-'{a}, given the opportunity, would you let {b} and {c} come on your face/chest while you knelt in front of them?'
+'{a}, take a photo of yourself to tease the group. Delete it whenever you ask',
+'{a}, sit across from the group. Slowly run your hand from your knee up your thigh while looking at them. Stop wherever you want'
 ],
 medium:[
 '{a}, flash your chest to the group',
@@ -193,17 +191,18 @@ medium:[
 '{a}, bend over to the group and show your ass (remove pants if wearing them',
 '{a}, lift your top, lick your finger and caress your nipple until it gets hard',
 '{a}, go into another room. Take a naughty photo on your phone. Come out and show everyone, then feel free to delete.',
-'{a}, perform a catwalk in your underwear'
+'{a}, perform a catwalk in your underwear',
+'{a}, caress your own chest under your top for the group to watch',
+'{a}, slowly remove one piece of clothing while keeping eye contact with the group'
 ],
 high:[
 '{a}, pleasure yourself in front of the group for 15 seconds',
-'{a}, get naked and blindfolded in front of the group. Everyone must caress you for 20seconds. You may set any rules/limits you would like.',
+'{a}, get naked and blindfolded in front of the group. {l} caress you for 20seconds. You may set any rules/limits you would like.',
 '{a}, perform a nude catwalk'
 ]},
 'B':{
 low:[
-'{a}, touch yourself inside your pants for the group to see for 10seconds',
-'{a}, have someone trace a letter on your neck with their tongue. If you guess correctly, they drink. If not, you drink',
+'{a}, have {l} (pick one) trace a letter on your neck with their tongue. If you guess correctly, they drink. If not, you drink',
 '{a}, describe your last sexual dream you can remember',
 '{a}, what one thing have you always wanted to try with your partner but havent done yet?',
 '{a}, as an adult, when was a time you had an embareasing erection in public?',
@@ -218,61 +217,57 @@ low:[
 ],
 medium:[
 '{a}, flash your ass to the group',
-'{a}, stand in the centre of the room and close your eyes. For 20 seconds, the whole group can touch wherever they would like',
-'{a}, flash the intimate part of you that you are most proud of',
-'{a}, remove your shirt for the next 2 persons turns. If your shirt is already off, remove your pants and underwear for the 2 turns.'
+'{a}, flash the intimate part of you that you are most proud of'
 ],
 high:[
 '{a}, pleasure yourself in front of the group for 15 seconds',
-'{a}, get naked and blindfolded in front of the group. Everyone must caress you for 20seconds. You may set any rules/limits you would like.'
+'{a}, get naked and blindfolded in front of the group. {l} caress you for 20seconds. You may set any rules/limits you would like.',
+'{a}, touch yourself inside your pants for the group to see for 10seconds',
+'{a}, stand in the centre of the room and close your eyes. For 20 seconds, {l} can touch wherever you allow',
+'{a}, remove your shirt for the next 2 persons turns. If your shirt is already off, remove your pants and underwear for the 2 turns.'
 ]},
 'G+G':{
 low:[
 '{a} kiss {b} sensually for 5 seconds',
 '{a}, run your hands slowly and gently from the neck of {b}, all the way to their feet (outside of clothes)',
 '{a}, make out with {b} without your hands touching their body for 10 seconds',
-'{a} fondle {b}s breasts over their clothes',
 '{a} bend {b} over your knee and playfully spank her 5 times',
-'{a} and {b}, sensually grind each other until either one of you or one of the spectators gets turned on',
 '{a}, give {b} a slow, sensual 30-second shoulder massage',
 '{a}, blindfold {b} and guide them around your body',
-'{a}, suck {b}'s neck until {b} tells you to stop',
+'{a}, suck {b}\'s neck until {b} tells you to stop',
 '{a}, give {b} a 5 minute massage in a spot {b} chooses',
+'{a} Kiss {b} somewhere unexpected - not lips, not the cheek.',
+'{a}, create a "menu" of three affectionate things {b} can do to you right now. They must choose one and perform it.'
 ],
 medium:[
 '{a} kiss and lick {b}s bare breasts',
-'{a}, run your hands slowly and gently from the neck of {b} all the eay to their feet, reaching your hands inside their clothes to touch their intimate areas',
 '{a}, kiss your favorite part of {b}s body',
-'{a} Kiss {b} somewhere unexpected - not lips, not the cheek.',
-'{a}, create a "menu" of three affectionate things {b} can do to you right now. They must choose one and perform it.',
 '{b} must sensually remove {a}s top/bra for the group to see. You must keep it off for 2 peoples turns',
-'{b} must sensually remove {a}s pants for the group to see. You must keep it off for 2 peoples turns'
+'{b} must sensually remove {a}s pants for the group to see. You must keep it off for 2 peoples turns',
+'{a} fondle {b}s breasts over their clothes',
+'{a} and {b}, sensually grind each other until either one of you or one of the spectators gets turned on'
 ],
 high:[
 '{a}, stand/sit behind {b}. Lift their shirt/bra up if wearing one. Delicately kiss {b}s neck while playing with their breast so everyone can watch. Do this for 10seconds',
-'{a} and {b} perform a sensual striptease, removing each others clothes until naked. Once naked, clothes can be put back on.'
+'{a} and {b} perform a sensual striptease, removing each others clothes until naked. Once naked, clothes can be put back on.',
+'{a}, run your hands slowly and gently from the neck of {b} all the way to their feet, reaching your hands inside their clothes to touch their intimate areas'
 ]},
 'G+B':{
 low:[
 '{a}, give {b} a slow, sensual 30-second shoulder massage',
 '{a} lie down. {b}, tease {a}s body with your fingers for 30 seconds',
 '{a}, kiss {b} sensually for 5 seconds',
-'{a}, for the next 2 turns, do whatever {b} says',
-'{b}, for the next 2 turns, do whatever {a} says',
+'{a}, for the next 2 turns, do whatever {b} says (within your limits)',
+'{b}, for the next 2 turns, do whatever {a} says (within your limits)',
 '{a}, run your hands slowly and gently from the neck of {b}, all the way to their feet (outside of clothes)',
 '{b}, run your hands slowly and gently from the neck of {a}, all the way to their feet (outside of clothes)',
-'{b}, kiss the part of {a}s body where you would want to cum',
 '{a}, sit on {b}s lap until it is your turn again',
-'{a} and {b}, sensually grind each other until either one of you or one of the spectators gets turned on',
 '{a} and {b}, make out without your hands touching their body',
-'{a}, stand behind {b} and caress the front of their body for the groul to see for 15 seconds',
+'{a}, stand behind {b} and caress the front of their body for the group to see for 15 seconds',
 '{b}, stand behind {a} and caress the front of their body for the group to see for 15 seconds',
 '{a} and {b}, french kiss for 10 seconds',
 '{a}, send {b} a text describing exactly what you want them to do to you. Read it together. Phones away after',
-'{a}, strip down to your underwear, dont break eye contact with {b}',
 '{a}, point to the spot on your body you most want {b}s mouth tonight. Describe what you want them to do there',
-'{a}, show {b} how youd touch yourself if you were alone right now, through your clothes',
-'{a}, remove one piece of clothing. {b} picks which',
 '{a}, blindfold {b} and guide them around your body',
 '{a}, suck {b}s neck until {b} tells you to stop',
 '{a} lie back and show {b}, without speaking, exactly where you want them to start',
@@ -284,7 +279,7 @@ low:[
 '{a} send {b} a voice note saying one thing you want to do to them',
 '{a} look {b} in the eyes. Say the dirtiest sentence you can think of',
 '{a} stand against the nearest wall. Use one finger to call {b} over to you',
-'{a} lean in toward {b} like you're going to kiss them and stop just before your lips touch. Stay there',
+'{a} lean in toward {b} like you\'re going to kiss them and stop just before your lips touch. Stay there',
 '{a} guess the colour of {b}s underwear. If you get it right, you kiss for 30 seconds',
 '{a}, give {b} a 5 minute massage in a spot {b} chooses',
 '{a} choose to do one of the following: A - pin {b}s hands above their head and kiss their neck OR B - tell {b} a character you want them to roleplay',
@@ -297,13 +292,14 @@ low:[
 '{a} choose to do one of the following: A - tell {b} what youd want to find them wearing after the game OR B - put on the hottest thing you own and walk back in slow',
 '{a} choose to do one of the following: A - describe a conversation with {b} that turned you on OR B - write down three of your sexual fantasies and share them',
 '{a} choose to do one of the following: A - kiss slowly down {b}s spine, you decide when to stop OR B - lean back against the wall and slowly tug your waistband down an inch, eyes on {b}',
-'{a}, act out performing mouth-to-mouth with {b}, but while resuscitating them, you realise you are getting turned on by it and it becomes a little more than just CPR'
+'{a}, act out performing mouth-to-mouth with {b}, but while resuscitating them, you realise you are getting turned on by it and it becomes a little more than just CPR',
+'{b} choose to do one of the following: A - kiss {a}s neck slowly for 20 seconds OR B - tell {a} the first thing you found attractive about them',
+'{b} choose to do one of the following: A - slow dance with {a} for 30 seconds OR B - whisper to {a} what you want to do later',
+'{b}, make {a} blush. You have 30 seconds'
 ],
 medium:[
 '{a}, give a 30-second lap dance to {b}',
-'{a}, run your hands slowly and gently from the neck of {b} all the eay to their feet, reaching your hands inside their clothes to touch their intimate areas',
 '{a}, kiss your favorite part of {b}s body',
-'{b}, run your hands slowly and gently from the neck of {a} all the eay to their feet, reaching your hands inside their clothes to touch their intimate areas',
 '{a} and {b}, kiss passionately for 10 seconds. Let your hands roam all over each others body',
 '{b}, dry hump {a} in your favorite position',
 '{a}, grope your favorite body part of {b}',
@@ -314,33 +310,29 @@ medium:[
 '{a}, rub {b}s cock outside their pants for 30seconds',
 '{a} and {b}, watch a porn video together for 2 minutes',
 '{a}, open your legs and direct {b} with your voice only. Tell them where to look, what to imagine, whats going to happen. {b} cant move yet',
-'{a}, make a short video of you and {b} making out. Save it for later',
+'{a}, make a short video of you and {b} making out. Keep it only if you both agree, and delete it if either of you asks',
 '{a}, suck on two of your fingers like you would on {b}s body. Eye contact. 30 seconds',
 '{a}, spank yourself somewhere visible to {b}. Three times. Hard. Eye contact through all three',
 '{a}, take the most submissive position you can think of. Stay there until {b} moves you',
 '{a}, get on your knees in front of {b} and tell them, in detail, exactly what youd do to them if they let you',
-'{a}, talk dirty to {b} the way you wish theyd talk to you mid-sex. 30 seconds. Don't soften any of it',
+'{a}, talk dirty to {b} the way you wish theyd talk to you mid-sex. 30 seconds. Don\'t soften any of it',
 '{a}, lie back and open your legs for {b}. 30 seconds. {b} can only look',
 '{a}, go to another room and draw an X on your body. {b} must find it with their tongue',
-'{a}, strike three naked poses for {b}. {b} picks which they want you in',
 '{a}, get on your knees and beg {b} for pleasure',
 '{a}, lie back and touch yourself over your underwear, however you want. 1 minute. {b} can only watch',
 '{a}, have {b} act submissive for 5 minutes',
 '{a} choose to do one of the following: A - tell {b} if you would have a threesome and why OR B - pull your shirt up slow, hold {b}s stare, and let them look as long as they want',
 '{a} choose to do one of the following: A - make {b} kneel and wait until you decide what happens next OR B - tell {b} one thing youd make them do if they had to obey',
-'{a} choose to do one of the following: A - put ice in your mouth and use it on {b}, wherever you want OR B - tell {b} your best dirty chat up line',
 '{a} choose to do one of the following: A - start kissing down {b}s body and stop the second they want more OR B - tell {b} the one thing you wish they did more of in bed',
 '{a} choose to do one of the following: A - hold {b}s hips and control every movement they make OR B - tell {b} your favourite position and why',
-'{a} choose to do one of the following: A - use both hands on {b}, wherever you want, for one minute OR B - tell {b} what turns you on most about their body',
-'{a} choose to do one of the following: A - wrap your hand gently around {b}s throat and tilt their head back OR B - tell {b} whether youd rather they finished first or you did',
+'{a} choose to do one of the following: A - cup {b}s jaw in your hand and tilt their head back to kiss them OR B - tell {b} whether youd rather they finished first or you did',
 '{a} choose to do one of the following: A - kiss, lick and suck {b}s neck until you leave a mark OR B - tell {b} the most sensitive spot on your body',
-'{a} choose to do one of the following: A - bite the inside of {b}s thigh and work your way up OR B - describe the naughtiest thing you have done together',
 '{a} choose to do one of the following: A - whisper the filthiest thing you want to do while you touch {b} OR B - tell {b} what sound or word from them turns you on most',
 '{a} choose to do one of the following: A - slip your hand under {b}s waistband at the back and pull them hard into you OR B - tell {b} the dirtiest compliment you can give their body',
 '{a} choose to do one of the following: A - tease {b} everywhere but where they want it OR B - tell {b} whether youd rather be teased until you beg or do the teasing',
 '{a} choose to do one of the following: A - spank {b} three times, getting harder each time OR B - tell {b} the thing they do that drives you the most wild',
-'{a} choose to do one of the following: A - blindfold {b} with whatevers nearby and tease them for two minutes OR B - tell {b} the most turned on you've ever been by them',
-'{a} choose to do one of the following: A - grab a fistful of {b}s hair and kiss them hard OR B - tell {b} one place you've always wanted to have sex',
+'{a} choose to do one of the following: A - blindfold {b} with whatevers nearby and tease them for two minutes OR B - tell {b} the most turned on you\'ve ever been by them',
+'{a} choose to do one of the following: A - grab a fistful of {b}s hair and kiss them hard OR B - tell {b} one place you\'ve always wanted to have sex',
 '{a} choose to do one of the following: A - tell {b} whether youd rather watch them or be watched OR B - give {b} a striptease',
 '{a} choose to do one of the following: A - tell {b} exactly how you want to be touched in the next thirty seconds OR B - look {b} dead in the eye and say what your body is asking for, no filtering',
 '{a} choose to do one of the following: A - tell {b} the exact words you want to hear at the moment you finish OR B - make {b} an explicit promise about what happens before this game ends',
@@ -350,10 +342,10 @@ medium:[
 '{a} choose to do one of the following: A - tell {b} a hard limit and one thing youre dying to try OR B - act dominant for 5 minutes',
 '{a} choose to do one of the following: A - tell {b} which card tonight made you want to stop playing and just do it OR B - give a thirty second live narration of the filthiest thought in your head right now',
 '{a} choose to do one of the following: A - rate out loud how badly you want {b} right now from one to ten OR B - go into another room and take a seductive photo of yourself for {b}',
-'{a} choose to do one of the following: A - tell {b} the kink youve never had the nerve to ask for OR B - moan {b}'s name',
-'{a} choose to do one of the following: A - tell {b} the one thing they could do right now that would end the game on the spot OR B - send {b} the most explicit text message you've ever sent anyone',
+'{a} choose to do one of the following: A - tell {b} the kink youve never had the nerve to ask for OR B - moan {b}\'s name',
+'{a} choose to do one of the following: A - tell {b} the one thing they could do right now that would end the game on the spot OR B - send {b} the most explicit text message you\'ve ever sent anyone',
 '{a} choose to do one of the following: A - tell {b} if you prefer rough or passionate sex OR B - lick your favourite part of {b}s body',
-'{a} choose to do one of the following: A - tell {b} the dirtiest thing youve ever done OR B - act out a scene you've always wanted to play and dont break character',
+'{a} choose to do one of the following: A - tell {b} the dirtiest thing youve ever done OR B - act out a scene you\'ve always wanted to play and dont break character',
 '{a} choose to do one of the following: A - tell {b} the filthiest sex youve ever had and what made it that way OR B - suck on {b}s big toe',
 '{a} choose to do one of the following: A - tell {b} what theyd have to do to earn control tonight OR B - get into the position you most want {b} to take you in and hold it',
 '{a} choose to do one of the following: A - tell {b} if you enjoy using toys during sex OR B - play a 3 round game of Simon Says with intimate commands',
@@ -361,23 +353,27 @@ medium:[
 '{a} choose to do one of the following: A - tell {b} your single biggest turn on OR B - record a voice note of the filthiest thing you want {b} to do to you, then make them listen',
 '{a} choose to do one of the following: A - describe your favourite foreplay method OR B - watch a video from your favourite porn category together',
 '{a} choose to do one of the following: A - tell {b} one fetish you have but have never admitted OR B - imitate {b}s orgasm face',
-'{a} choose to do one of the following: A - drag your nails down {b}s entire body from shoulder to thigh and dont stop OR B - use your hands and breath to get {b} to the edge, then take them away',
-'{a} choose to do one of the following: A - tell {b} if you enjoy being dominated or dominating in bed OR B - take a naked selfie for {b}',
-'{a} choose to do one of the following: A - tell {b} which part of them during sex you can never get enough of OR B - record the filthiest thing you've ever wanted to say during sex and press send',
-'{a} choose to do one of the following: A - kiss {b} hard and don't stop until they're the one to pull away OR B - act submissive for 5 minutes',
+'{a} choose to do one of the following: A - tell {b} which part of them during sex you can never get enough of OR B - record the filthiest thing you\'ve ever wanted to say during sex and press send',
+'{a} choose to do one of the following: A - kiss {b} hard and don\'t stop until they\'re the one to pull away OR B - act submissive for 5 minutes',
 '{a} choose to do one of the following: A - use your hands on {b} while watching their face for every single reaction OR B - use only pressure and movement to get yourself as worked up as possible',
 '{a} choose to do one of the following: A - pin {b}s hips down and take your time with them, slow OR B - draw a heart on {b}s body with your tongue',
 '{a} choose to do one of the following: A - bite {b} somewhere theyll remember and dont let up until they break OR B - use a blindfold and let {b} surprise you',
-'{a} choose to do one of the following: A - go skin on skin with {b}, grind against each other and dont stop OR B - pick any card from this game and perform it now',
 '{a} choose to do one of the following: A - lick {b} from their toes to their thighs OR B - get yourself completely worked up in front of {b} and dont make a move until they do',
-'{a} choose to do one of the following: A - do it in front of a mirror with {b} and watch each other OR B - tease {b} without touching, you decide how',
 '{a}, stand in front of {b} and take everything above the waist off',
-'{b}, rub {a}s crotch outside their pants for 30 seconds'
+'{b}, rub {a}s crotch outside their pants for 30 seconds',
+'{a} and {b}, sensually grind each other until either one of you or one of the spectators gets turned on',
+'{a}, strip down to your underwear, dont break eye contact with {b}',
+'{a}, remove one piece of clothing. {b} picks which',
+'{a}, show {b} how youd touch yourself if you were alone right now, through your clothes',
+'{b}, kiss the part of {a}s body where you would want to cum',
+'{a}, kiss the inner thighs of {b} for 30 seconds or until they quiver',
+'{b}, kiss the inner thighs of {a} for 30 seconds or until they quiver',
+'{b}, give {a} a 30-second lap dance',
+'{b} choose to do one of the following: A - take off your shirt and let {a} touch wherever they like above the waist OR B - tell {a} what turns you on most about their body',
+'{b} choose to do one of the following: A - kiss slowly down {a}s spine OR B - tell {a} your favourite position and why'
 ],
 high:[
 '{b} must lie down. {a}, rub your vagina up and down their cock without penetration for 15 seconds',
-'{a}, kiss the inner thighs of {b} for 30 seconds or until they quiver',
-'{b}, kiss the inner thighs of {a} for 30 seconds or until they quiver',
 '{a}, take as much of {b}s cock in your mouth as you can',
 '{a}, get on all fours in front of {b}. {b}, tease the outside of {a}s vagina without penetrating for 20seconds',
 '{b}, slowly finger {a} for 15 seconds',
@@ -386,10 +382,10 @@ high:[
 '{a}, run your tongue from the bottom of {b}s shaft, all the way to the top and down again.',
 '{b}, slowly enter {a} from behind while filming. Show the group',
 '{a}, bring yourself right to the edge in front of {b}. Stop just before',
-'{a}, bend yourself in half on your back, knees to chest. Hold the position. {b} has full view. Don't move until {b} says so',
+'{a}, bend yourself in half on your back, knees to chest. Hold the position. {b} has full view. Don\'t move until {b} says so',
 '{a}, touch yourself between your legs, eyes on {b}, until {b} tells you to stop',
-'{a}, touch yourself in front of {b}, wherever feels good, however you want. 1 minute. {b} doesn't move',
-'{a}, go take a nude for {b} on their phone. {b} can keep it',
+'{a}, touch yourself in front of {b}, wherever feels good, however you want. 1 minute. {b} doesn\'t move',
+'{a}, go take a nude for {b} on their phone. Delete it whenever either of you asks',
 '{a} choose to do one of the following: A - tell {b} the one thing youd say yes to tonight that youd normally turn down OR B - pleasure yourself while they watch',
 '{a} choose to do one of the following: A - pin {b} down completely and do whatever you want for two minutes OR B - tell {b} if you want to be used or do the using',
 '{a} choose to do one of the following: A - try the rocking horse sex position with {b} OR B - tell {b} exactly how they could ruin you right now',
@@ -397,16 +393,16 @@ high:[
 '{a} choose to do one of the following: A - sit on {b}s face OR B - tell {b} how loud you want to get and what it would take',
 '{a} choose to do one of the following: A - put {b} on their knees and use your body on them OR B - tell {b} if you would have a finger in your ass',
 '{a} choose to do one of the following: A - take turns going down on {b}, you start OR B - tell {b} what you want the next hour to look like, in explicit detail',
-'{a} choose to do one of the following: A - take {b} from behind, set the pace, and dont ease up OR B - tell {b} what they did today that made you want them',
+'{a} choose to do one of the following: A - have {b} take you from behind while you set the pace, and dont ease up OR B - tell {b} what they did today that made you want them',
 '{a} choose to do one of the following: A - work {b} to the edge and hold them there until you say OR B - tell {b} how long you want to go and exactly how you want it to end',
 '{a} choose to do one of the following: A - film a 5 minute porn scene together with {b} OR B - tell {b} the most explicit request youd make mid-sex right now',
 '{a} choose to do one of the following: A - get on top of {b} and ride until you have everything you want OR B - tell {b} what would make tonight completely unforgettable',
 '{a} choose to do one of the following: A - go down on {b} for 60 seconds OR B - tell {b} what sex with them feels like at its absolute best',
-'{a} choose to do one of the following: A - pin {b} down and use your mouth on them until they beg you to stop OR B - tell {b} how you like to be touched when youre most turned on',
+'{a} choose to do one of the following: A - pin {b} down and use your mouth on them until they beg for more OR B - tell {b} how you like to be touched when youre most turned on',
 '{a} choose to do one of the following: A - tell {b} the dirtiest thought you had about them before you got together OR B - go into the bathroom and send {b} a nude photo',
 '{a} choose to do one of the following: A - tell {b} the exact position you want to be in when you finish tonight OR B - act out the most explicit fantasy you confessed in this game',
 '{a} choose to do one of the following: A - tell {b} if you would try pegging OR B - sit on {b}s chest and pleasure yourself',
-'{a} choose to do one of the following: A - tell {b} one explicit rule for the rest of the night OR B - give {b} a free pass, whatever they ask for tonight, you cant say no',
+'{a} choose to do one of the following: A - tell {b} one explicit rule for the rest of the night OR B - give {b} one request for tonight, which you are free to accept or turn down',
 '{a} choose to do one of the following: A - tell {b} the filthiest thing youd let them do to you in front of other people OR B - spit in each others mouths',
 '{a} choose to do one of the following: A - push {b} against whatevers nearest and use your hand on them right there OR B - one hand only, make it the most deliberate sixty seconds of your life',
 '{a} choose to do one of the following: A - move through three different positions with {b} back to back, no stopping between OR B - give {b} a lap dance so slow that the no touching rule barely survives',
@@ -417,7 +413,7 @@ high:[
 '{a} choose to do one of the following: A - bury your face in {b} and make them forget everything else OR B - get into the filthiest position you can and hold it, eyes on {b} the whole time',
 '{a} choose to do one of the following: A - get on your back, pull {b} over you, use both hands while they ride OR B - beg out loud for what you want until they give in',
 '{a} choose to do one of the following: A - try the lotus position with {b} OR B - keep touching yourself through the entire next card',
-'{a} choose to do one of the following: A - get between {b}s legs and use everything you've got OR B - spank yourself, slow, holding {b}s stare',
+'{a} choose to do one of the following: A - get between {b}s legs and use everything you\'ve got OR B - spank yourself, slow, holding {b}s stare',
 '{a} choose to do one of the following: A - suck {b} through their underwear until the fabrics soaking, then pull it aside OR B - make the sounds you make just before you orgasm',
 '{a} choose to do one of the following: A - hold {b} still and use your mouth and both hands at once OR B - give {b} a show youd never give anyone else right now',
 '{a} choose to do one of the following: A - go down on {b} for ten seconds, then kiss them so they taste it OR B - suck two fingers slow, then slide your hand into your underwear and start working yourself',
@@ -425,56 +421,78 @@ high:[
 '{a} choose to do one of the following: A - deep throat {b}s fingers OR B - use a toy on yourself and keep full eye contact for two minutes straight',
 '{a} choose to do one of the following: A - pull {b}s underwear aside and run your fingers over them, slow OR B - bend over, slide your underwear down, and present yourself to {b}',
 '{a} choose to do one of the following: A - 69 with {b} OR B - show {b} how youd ride them, just your body in the air, for sixty seconds',
-'{a} choose to do one of the following: A - hold {b} down by the throat and make them take every second of it OR B - move your hips like youre already getting exactly what you want, until they cant stay back',
+'{a} choose to do one of the following: A - hold {b}s wrists and take your time with them for as long as they are enjoying it OR B - move your hips like youre already getting exactly what you want, until they cant stay back',
 '{a} choose to do one of the following: A - slide your hand into {b}s underwear and touch them slow, watching their face OR B - open your legs, start touching yourself, and dont break eye contact',
 '{a} choose to do one of the following: A - pin {b} face up and control every movement OR B - do the most explicit thing to yourself youve never done in front of anyone',
 '{a} choose to do one of the following: A - grip {b} hard and work them with your hand until theyre on the edge, then stop OR B - get yourself to the edge and hold it there, completely still',
 '{a} choose to do one of the following: A - drag your nails slowly up {b}s back under their shirt OR B - push two fingers into your mouth, suck them, then start to pleasure yourself',
 '{a} choose to do one of the following: A - go down on {b} with your hands behind your back OR B - moan like your partner',
-'{a} choose to do one of the following: A - take {b} from behind and reach around to use your hands on them at the same time OR B - use your hands to get yourself right to the brink and let {b} decide when to take over',
+'{a} choose to do one of the following: A - have {b} take you from behind while you reach back and use your hand on them OR B - use your hands to get yourself right to the brink and let {b} decide when to take over',
 '{a}, go into the bathroom and pleasure yourself for 2 minutes. Film it and send to {b}',
-'{a}, show {b} exactly how you pleasure yourself when you're alone. Demonstrate the moves, the pace, and the way you like to be touched',
-'{a}, give {b} a 30 second handjob using both hands'
+'{a}, show {b} exactly how you pleasure yourself when you\'re alone. Demonstrate the moves, the pace, and the way you like to be touched',
+'{a}, give {b} a 30 second handjob using both hands',
+'{a}, run your hands slowly and gently from the neck of {b} all the way to their feet, reaching your hands inside their clothes to touch their intimate areas',
+'{b}, run your hands slowly and gently from the neck of {a} all the way to their feet, reaching your hands inside their clothes to touch their intimate areas',
+'{a}, strike three naked poses for {b}. {b} picks which they want you in',
+'{a} choose to do one of the following: A - bite the inside of {b}s thigh and work your way up OR B - describe the naughtiest thing you have done together',
+'{a} choose to do one of the following: A - use both hands on {b}, wherever you want, for one minute OR B - tell {b} what turns you on most about their body',
+'{a} choose to do one of the following: A - put ice in your mouth and use it on {b}, wherever you want OR B - tell {b} your best dirty chat up line',
+'{a} choose to do one of the following: A - drag your nails down {b}s entire body from shoulder to thigh and dont stop OR B - use your hands and breath to get {b} to the edge, then take them away',
+'{a} choose to do one of the following: A - tell {b} if you enjoy being dominated or dominating in bed OR B - take a naked selfie for {b}',
+'{a} choose to do one of the following: A - go skin on skin with {b}, grind against each other and dont stop OR B - pick any card from this game and perform it now',
+'{a} choose to do one of the following: A - do it in front of a mirror with {b} and watch each other OR B - tease {b} without touching, you decide how',
+'{b} choose to do one of the following: A - go down on {a} for 60 seconds OR B - tell {a} the most explicit thing you want to do to them tonight',
+'{b} choose to do one of the following: A - use your hands on {a} however they direct you for one minute OR B - strip completely and hold a pose {a} picks',
+'{b} choose to do one of the following: A - pleasure yourself for 30 seconds while {a} watches OR B - tell {a} exactly how you want to be touched'
 ]},
 'G+G+B':{
 low:[
-'{a} and {b}, rub your hands all over {c} for 20seconds. Grope anything you would like',
-'{a} and {c}, rub your hands all over {b} for 20seconds. Grope anything you would like',
 '{a} and {b} take turns kissing {c} on the lips. 5 seconds per kiss for a total of 4 kisses.',
 '{a} and {b}, caress a cheek each of {c}s ass for 20 seconds',
 '{a} and {c}, caress a cheek each of {b}s ass for 20 seconds',
-'{a} and {c} take turns kissing {b} on the lips. 5 seconds per kiss for a total of 4 kisses.'
+'{a} and {c} take turns kissing {b} on the lips. 5 seconds per kiss for a total of 4 kisses.',
+'{a}, {b} and {c}, have a 3-way kiss'
 ],
 medium:[
 '{a} and {b}, run your hands underneath {c}s clothes for 20 seconds',
 '{a} and {c}, run your hands underneath {b}s clothes for 20 seconds',
-'{a}, {b} and {c}, have a 3-way kiss',
-'{a} and {b}, remove your tops and sit next to each other. {c}, caress your hands across {a} and {b}s chests for 15 seconds. {a} and {b} can put their tops on after.'
+'{a} and {b}, remove your tops and sit next to each other. {c}, caress your hands across {a} and {b}s chests for 15 seconds. {a} and {b} can put their tops on after.',
+'{a} and {b}, rub your hands all over {c} for 20seconds. Grope anything you would like',
+'{a} and {c}, rub your hands all over {b} for 20seconds. Grope anything you would like'
 ],
 high:[
 '{a} and {b} get on their knees in front of {c}. Give him a dual blow job for 1 minute',
-'{c}, lay down. {a} must ride {c} while {b} kisses them. If desired, {b} can sit on {c}s face ',
+'{c}, lay down. {a} must ride {c} while {b} kisses them. If desired, {b} can sit on {c}s face. Use a condom, and a fresh one before changing partners.',
 '{a} and {b} lie down next to each other. {c}, slowly finger both of them for 15 seconds',
-'{a} lie face down on the ground. {b} lie face down on top of {a}. {c} must enter them both from behind, one after the other for 5 thrusts each '
+'{a} lie face down on the ground. {b} lie face down on top of {a}. {c} must enter them both from behind, one after the other for 5 thrusts each. Use a condom, and a fresh one before changing partners.'
 ]},
 'B+B+G':{
 low:[
-'{c}, kiss {a} sensually while stroking the outside of {b}s pants. Do this for 10seconds then swap.',
-'{c}, grab {a} and {b}s hands and place them wherever you would like on your body for 5 seconds.',
-'{a} lie down on the edge of bed/couch. {c}, straddle {a}. {b}, come up behind {c}. Dry hump a double penetration act for 20 seconds.',
-'{c} stand in the middle of {a} and {b}. They should put one hand on a breast and one hand on an ass cheek each. Caress both for 20 seconds.'
+'{c}, give {a} and {b} a kiss each. They then guess who got the better one',
+'{a} and {b}, each give {c} your best compliment. {c} picks a winner, who earns a kiss on the cheek',
+'{c}, sit between {a} and {b}. They each massage one of your shoulders for 30 seconds',
+'{a} and {b}, take turns whispering something flirty to {c}. {c} rates each out of 10',
+'{c}, slow dance with {a} for 20 seconds, then with {b}',
+'{a} and {b}, each strike your best pose for {c}. {c} picks a favourite',
+'{c}, close your eyes. {a} and {b} each kiss your neck once. Guess who was who',
+'{a} and {b}, kiss one of {c}s hands each while holding eye contact'
 ],
 medium:[
 '{c}, sit between {a} and {b}. Stroke both of their cocks outside the pants for 20 seconds',
 '{c} lies down. {a} and {b}, run your hands all over her body, both outside and inside clothing.',
-'{c}, perform a lap dance for {a} and {b} for 1 minute. {c} can choose the rules for what she dresses down to, and if {a} and {b} are allowed to touch'
+'{c}, perform a lap dance for {a} and {b} for 1 minute. {c} can choose the rules for what she dresses down to, and if {a} and {b} are allowed to touch',
+'{c}, kiss {a} sensually while stroking the outside of {b}s pants. Do this for 10seconds then swap.',
+'{c}, grab {a} and {b}s hands and place them wherever you would like on your body for 5 seconds.',
+'{a} lie down on the edge of bed/couch. {c}, straddle {a}. {b}, come up behind {c}. Dry hump a double penetration act for 20 seconds.',
+'{c} stand in the middle of {a} and {b}. They should put one hand on a breast and one hand on an ass cheek each. Caress both for 20 seconds.'
 ],
 high:[
 '{a} and {b}, remove their pants. {c}, sit between {a} and {b}. Stroke both of their cocks for 1 minute',
 '{c} get on their knees in front of {a} and {b}. Perform oral sex on both of them for 1 minute',
 '{a} and {b}, perform the Eiffel tower with {c} (one B on both ends)',
 'Perform the doggy blowjob ({a} lying down while {c} gives oral and gets penetrated by {b}) for 1 minute',
-'{c} is a goddess. She may choose how long {a} and {b} will worship her body and what she wants them to do to it.'
+'{c} is a goddess. She may choose how long {a} and {b} will worship her body and what she wants them to do to it.',
+'{c}, given the opportunity, would you let {a} and {b} come on your face/chest while you knelt in front of them?'
 ]}
 };
 
@@ -572,13 +590,12 @@ function assign(p,cat){
 function pickText(cat,list,tag){
   var key=cat+'|'+S.level+'|'+tag;
   var used=S.used[key]||[];
-  var free=[];
-  for(var i=0;i<list.length;i++){if(used.indexOf(i)<0)free.push(i);}
-  if(!free.length){used=[];for(var j=0;j<list.length;j++)free.push(j);}
-  var idx=free[rnd(free.length)];
-  used.push(idx);
+  var free=list.filter(function(t){return used.indexOf(t)<0;});
+  if(!free.length){used=used.filter(function(t){return list.indexOf(t)<0;});free=list;}
+  var text=free[rnd(free.length)];
+  used.push(text);
   S.used[key]=used;
-  return list[idx];
+  return text;
 }
 function draw(){
   var p=S.players[S.turn];
@@ -594,6 +611,7 @@ function draw(){
   var hasSolo=all.indexOf(solo)>=0;
   var cat=(combos.length&&(!hasSolo||Math.random()<0.7))?combos[rnd(combos.length)]:solo;
   var pool=useBank?BANK[cat][lv].concat(customList(cat,lv)):customList(cat,lv);
+  if(!linkedPlayers(p).length)pool=pool.filter(function(t){return t.indexOf('{l}')<0;});
   S.cur={pid:p.id,cat:cat,slots:assign(p,cat),text:pickText(cat,pool,useBank?'b':'m'),fallback:fallback};
 }
 
@@ -622,7 +640,7 @@ function viewSetup(){
     '</div>'+
     '<div class="row between"><button class="btn" id="open-dares">Your dares ('+customCount()+')</button>'+
     (S.onlyMine?'<span class="note">Only your dares are in play.</span>':'')+'</div>'+
-    '<p class="note">For adults who are all happy to play. Anyone can swap a dare they are not comfortable with, at any time.</p>';
+    '<p class="note">For adults who are all happy to play. Anyone can swap or refuse a dare at any time. Agree on a safeword first: it stops any card immediately. Use condoms for any penetration, with a fresh one between partners. Photos and video need a yes from everyone shown, and are deleted on request.</p>';
 }
 function viewLinks(){
   var cards=S.players.map(function(p){
@@ -647,10 +665,11 @@ function viewLinks(){
     '<div class="row between"><button class="btn" id="back-setup">Back</button><button class="btn primary" id="start">Start the game</button></div>';
 }
 function fill(text,slots,activeId){
-  return esc(text).replace(/\{([abc])\}/g,function(m,k){
+  function tag(pl){return '<span class="nm '+(pl.g==='F'?'f':'m')+(pl.id===activeId?' me':'')+'">'+esc(pl.name||'Unnamed')+'</span>';}
+  return esc(text).replace(/\{([abcl])\}/g,function(m,k){
+    if(k==='l'){var a=byId(activeId);return a&&linkedPlayers(a).length?linkedPlayers(a).map(tag).join(', '):'?';}
     var pl=slots['abc'.indexOf(k)];
-    if(!pl)return '?';
-    return '<span class="nm '+(pl.g==='F'?'f':'m')+(pl.id===activeId?' me':'')+'">'+esc(pl.name||'Unnamed')+'</span>';
+    return pl?tag(pl):'?';
   });
 }
 function viewPlay(){
@@ -673,6 +692,7 @@ function viewPlay(){
       (c.fallback?'<p class="note">You have no dares of your own at this level yet, so this one is from the built-in set.</p>':'')+
       '<div class="actions"><button class="btn primary" id="next">Done, next player</button><button class="btn" id="swap">Swap this dare</button></div>'+
     '</section>'+
+    '<p class="note">Your safeword stops any card. Swap or refuse any dare.'+(S.level===2?' Condoms for any penetration, fresh between partners.':'')+' Photos and video need a yes from everyone shown; delete on request.</p>'+
     '<div class="foot">'+
       (S.level>0?'<button class="btn small ghost" id="cool">Cool it down: '+LEVELS[S.level-1]+'</button>':'')+
       '<button class="btn small ghost" id="open-dares">Your dares</button>'+
